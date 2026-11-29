@@ -27,9 +27,12 @@ jobs:
           ls -la www/
           test -s www/firebase-app-compat.js && test -s www/firebase-auth-compat.js && test -s www/firebase-firestore-compat.js
       - run: npx cap add android
-      - name: Add camera and microphone permissions
+      - name: Add internet, camera and microphone permissions
         run: |
-          sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          f=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <application#' $f
+          grep -c 'android.permission.INTERNET' $f
+          test "$(grep -c 'android.permission.INTERNET' $f)" -ge 1
       - run: npx cap sync android
       - name: Build the APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
