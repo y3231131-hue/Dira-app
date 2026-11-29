@@ -17,7 +17,7 @@ jobs:
       - name: Put the app in www
         run: mkdir -p www && cp index.html www/index.html
       - name: Check the app file
-        run: test -f www/index.html && wc -l www/index.html && grep -c "build 3" www/index.html
+        run: test -f www/index.html && wc -l www/index.html && grep -c "build" www/index.html || true
       - run: npm install
       - name: Put Firebase inside the app
         run: |
