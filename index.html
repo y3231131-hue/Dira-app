@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-window.onerror=function(m,src,line){var b=document.body;if(!b)return;var d=document.getElementById("errBox");if(!d){d=document.createElement("pre");d.id="errBox";d.style.cssText="position:fixed;left:0;right:0;top:0;max-height:50vh;overflow:auto;margin:0;padding:12px;background:#fee;color:#900;font:13px monospace;z-index:999;white-space:pre-wrap";b.appendChild(d)}d.textContent+="Error: "+m+(line?" (line "+line+")":"")+"\n"};
+window.onerror=function(m,src,line){var b=document.body;if(!b)return;var d=document.getElementById("errBox");if(!d){d=document.createElement("pre");d.id="errBox";d.style.cssText="position:fixed;left:0;right:0;top:0;max-height:50vh;overflow:auto;margin:0;padding:12px;background:#fee;color:#900;font:13px monospace;z-index:999;white-space:pre-wrap";b.appendChild(d)}d.textContent+=(/firebase/i.test(m)?"Firebase could not load. The phone cannot reach Google servers. Switch between Wi-Fi and mobile data, then reopen the app.":"Error: "+m+(line?" (line "+line+")":""))+"\n"};
 window.addEventListener("unhandledrejection",function(e){window.onerror(String(e.reason&&e.reason.message||e.reason))});
 </script>
 
@@ -139,9 +139,16 @@ nav .bdg{position:absolute;top:2px;right:6px}
 <div id="overlay"></div>
 <audio id="rau" autoplay style="display:none"></audio>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var FBH=["https://www.gstatic.com/firebasejs/10.12.2/","https://cdn.jsdelivr.net/npm/firebase@10.12.2/","https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/"];
+function fbLoad(name,i){
+  if(i>=FBH.length){document.write('<script>window.FB_FAILED=1<\/script>');return}
+  document.write('<script src="'+FBH[i]+name+'.js" onerror="fbLoad(\''+name+'\','+(i+1)+')"><\/script>');
+}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" onerror="fbLoad('firebase-app-compat',1)"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" onerror="fbLoad('firebase-auth-compat',1)"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" onerror="fbLoad('firebase-firestore-compat',1)"></script>
 <script>
 /* ===== config & helpers ===== */
 const firebaseConfig={apiKey:"AIzaSyCefqelpJGDSOP0vwucjGCCP3Qd9dHImW4",authDomain:"diramats.firebaseapp.com",projectId:"diramats",storageBucket:"diramats.firebasestorage.app",messagingSenderId:"227710727018",appId:"1:227710727018:web:f9ef2c6379f3fab2ae2b13"};
