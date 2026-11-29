@@ -2,5 +2,9 @@
   "appId": "com.flat.app",
   "appName": "Flat",
   "webDir": "www",
-  "server": { "androidScheme": "https" }
+  "server": {
+    "url": "https://animated-cassata-697d6a.netlify.app/",
+    "androidScheme": "https",
+    "cleartext": false
+  }
 }
