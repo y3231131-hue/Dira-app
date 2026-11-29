@@ -186,7 +186,7 @@ function fbLoad(name,i){
 /* ===== config & helpers ===== */
 const firebaseConfig={apiKey:"AIzaSyCefqelpJGDSOP0vwucjGCCP3Qd9dHImW4",authDomain:"diramats.firebaseapp.com",projectId:"diramats",storageBucket:"diramats.firebasestorage.app",messagingSenderId:"227710727018",appId:"1:227710727018:web:f9ef2c6379f3fab2ae2b13"};
 const FLAT="ourflat";
-const VERSION="full v1 · 28 Nov 2026";
+const VERSION="build 3 · 29 Nov 2026 · backup Firebase servers";
 const COLORS=["#1d3b2e","#c2410c","#7c3aed","#0e7490","#be185d","#a16207","#4d7c0f","#1e40af"];
 const EMOJI=["😀","😎","🤓","🥳","😴","🤠","🦊","🐱","🐶","🐼","🦁","🐸","🦄","🐙","🌵","🍕","🎸","⚽","🚀","🌈","🔥","👑","🍀","🌙"];
 const TABS=[["home","🏡","Today"],["chat","💬","Chat"],["msg","✉","Messages"],["calls","☎","Calls"],["polls","🗳","Polls"],["pts","🏆","Points"],["status","🕒","Status"],["exp","💰","Money"],["clean","🧹","Jobs"],["shop","🛒","Shop"],["flat","👥","People"],["set","⚙","Settings"]];
@@ -245,7 +245,7 @@ function showAuth(){
     <input id="apass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
     <button class="btn" onclick="logIn()">Log in</button>
     <button class="btn ghost" onclick="signUp()">Create account</button>
-    <button class="btn ghost" onclick="resetPw()" style="margin-top:6px">Forgot password</button></div>`;
+    <button class="btn ghost" onclick="resetPw()" style="margin-top:6px">Forgot password</button><p class="mu" style="font-size:12px;margin:12px 0 0">${VERSION}</p></div>`;
 }
 async function logIn(){try{await auth.signInWithEmailAndPassword($("aemail").value.trim(),$("apass").value)}catch(e){fail(e)}}
 async function signUp(){const name=$("aname").value.trim();if(!name)return alert("Type your name first.");try{PENDING=name;await auth.createUserWithEmailAndPassword($("aemail").value.trim(),$("apass").value)}catch(e){PENDING=null;fail(e)}}
