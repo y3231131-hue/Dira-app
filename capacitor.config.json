@@ -1,6 +1,14 @@
+
 {
   "appId": "com.flat.app",
   "appName": "Flat",
   "webDir": "www",
-  "server": { "androidScheme": "https" }
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }
