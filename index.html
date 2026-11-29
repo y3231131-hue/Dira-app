@@ -245,7 +245,19 @@ function showAuth(){
     <input id="apass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
     <button class="btn" onclick="logIn()">Log in</button>
     <button class="btn ghost" onclick="signUp()">Create account</button>
-    <button class="btn ghost" onclick="resetPw()" style="margin-top:6px">Forgot password</button><p class="mu" style="font-size:12px;margin:12px 0 0">${VERSION}</p></div>`;
+    <button class="btn ghost" onclick="resetPw()" style="margin-top:6px">Forgot password</button><button class="btn ghost" onclick="connTest()" style="margin-top:6px">Connection test</button><p class="mu" style="font-size:12px;margin:12px 0 0">${VERSION}</p></div>`;
+}
+async function connTest(){
+  const out=[];
+  const probe=async(label,url,opt)=>{
+    try{const r=await fetch(url,Object.assign({cache:"no-store"},opt||{}));out.push(label+": OK (HTTP "+r.status+")")}
+    catch(e){out.push(label+": FAILED ("+(e&&e.name)+" "+(e&&e.message)+")")}
+  };
+  await probe("Google","https://www.google.com/generate_204",{mode:"no-cors"});
+  await probe("Firebase login server","https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyCefqelpJGDSOP0vwucjGCCP3Qd9dHImW4",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+  out.push("Page address: "+location.origin);
+  out.push("Browser: "+navigator.userAgent.slice(0,120));
+  alert(out.join("\n\n"));
 }
 async function logIn(){try{await auth.signInWithEmailAndPassword($("aemail").value.trim(),$("apass").value)}catch(e){fail(e)}}
 async function signUp(){const name=$("aname").value.trim();if(!name)return alert("Type your name first.");try{PENDING=name;await auth.createUserWithEmailAndPassword($("aemail").value.trim(),$("apass").value)}catch(e){PENDING=null;fail(e)}}
