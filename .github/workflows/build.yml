@@ -16,6 +16,8 @@ jobs:
           java-version: 17
       - name: Put the app in www
         run: mkdir -p www && cp index.html www/index.html
+      - name: Check the app file
+        run: test -f www/index.html && wc -l www/index.html && grep -c "build 3" www/index.html
       - run: npm install
       - run: npx cap add android
       - name: Add camera and microphone permissions
