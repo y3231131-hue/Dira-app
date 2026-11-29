@@ -21,9 +21,11 @@ jobs:
       - run: npm install
       - name: Put Firebase inside the app
         run: |
-          find node_modules/firebase -name 'firebase-*-compat.js' -exec cp {} www/ \;
+          for f in firebase-app-compat firebase-auth-compat firebase-firestore-compat; do
+            curl -fsSL -o www/$f.js https://www.gstatic.com/firebasejs/10.12.2/$f.js
+          done
           ls -la www/
-          test -f www/firebase-app-compat.js && test -f www/firebase-auth-compat.js && test -f www/firebase-firestore-compat.js
+          test -s www/firebase-app-compat.js && test -s www/firebase-auth-compat.js && test -s www/firebase-firestore-compat.js
       - run: npx cap add android
       - name: Add camera and microphone permissions
         run: |
