@@ -1,0 +1,6 @@
+{
+  "appId": "com.flat.app",
+  "appName": "Flat",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
