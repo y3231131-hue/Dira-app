@@ -19,6 +19,11 @@ jobs:
       - name: Check the app file
         run: test -f www/index.html && wc -l www/index.html && grep -c "build 3" www/index.html
       - run: npm install
+      - name: Put Firebase inside the app
+        run: |
+          find node_modules/firebase -name 'firebase-*-compat.js' -exec cp {} www/ \;
+          ls -la www/
+          test -f www/firebase-app-compat.js && test -f www/firebase-auth-compat.js && test -f www/firebase-firestore-compat.js
       - run: npx cap add android
       - name: Add camera and microphone permissions
         run: |
