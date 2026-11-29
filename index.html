@@ -114,6 +114,39 @@ nav .bdg{position:absolute;top:2px;right:6px}
 .pvp{position:relative;border-radius:14px;overflow:hidden;max-width:100%;margin:2px 0 4px;background:rgba(127,127,127,.2)}
 .pvp img,.pvp video{display:block;max-width:100%;border-radius:14px}
 .pvp .pl{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
+
+/* ===== WhatsApp look: chat, messages and status ===== */
+#t-chat,#t-msg,#t-status{--bg:#efeae2;--card:#ffffff;--tx:#111b21;--mu:#667781;--bd:#e9edef;--chip:#ffffff;--gr:#00a884}
+#t-status{--bg:#ffffff}
+#t-chat .threadHd,#t-msg .threadHd{background:#008069;color:#fff;padding:10px 12px;margin:0 -14px 0;border-radius:0}
+#t-chat .threadHd .typing,#t-msg .threadHd .typing{color:#d1f4e0;font-size:12.5px}
+#t-chat .threadHd .xt,#t-msg .threadHd .xt{color:#fff}
+#t-chat .threadHd .round,#t-msg .threadHd .round{background:transparent;color:#fff;width:40px;height:40px;font-size:18px;box-shadow:none}
+#t-chat .threadHd .ib,#t-msg .threadHd .ib{color:#fff}
+#t-chat .chatBox,#t-msg .chatBox{background:#efeae2;border:0;border-radius:0;margin:0 -14px;height:calc(100dvh - 300px);min-height:260px;padding:10px 16px;gap:3px}
+#t-chat .cbub,#t-msg .cbub{background:#fff;border:0;border-radius:8px;box-shadow:0 1px .5px rgba(11,20,26,.13);padding:6px 7px 4px 9px;max-width:80%;color:#111b21}
+#t-chat .cbub.me,#t-msg .cbub.me{background:#d9fdd3;color:#111b21}
+#t-chat .cbub:not(.me)::before,#t-msg .cbub:not(.me)::before{content:"";position:absolute;left:-8px;top:0;border-style:solid;border-width:0 8px 8px 0;border-color:transparent #fff transparent transparent}
+#t-chat .cbub.me::before,#t-msg .cbub.me::before{content:"";position:absolute;right:-8px;top:0;border-style:solid;border-width:0 0 8px 8px;border-color:transparent transparent transparent #d9fdd3}
+#t-chat .cbub .t,#t-msg .cbub .t{color:#667781;opacity:1}
+#t-chat .cbub .who,#t-msg .cbub .who{font-size:12.5px}
+#t-chat .cbub .tk.rd,#t-msg .cbub .tk.rd{color:#53bdeb}
+#t-chat .cbub .tk,#t-msg .cbub .tk{color:#8696a0}
+.dsep{align-self:center;background:#fff;color:#54656f;border-radius:8px;padding:5px 12px;font-size:12.5px;box-shadow:0 1px .5px rgba(11,20,26,.13);margin:8px 0 4px}
+#t-chat .composer,#t-msg .composer{background:#f0f2f5;margin:0 -14px -6px;padding:8px 10px;gap:6px}
+#t-chat .pill,#t-msg .pill{background:#fff;border:0;border-radius:24px;box-shadow:none}
+#t-chat .round,#t-msg .round{background:#00a884;color:#fff;width:44px;height:44px}
+#t-chat .ib,#t-msg .ib{color:#54656f;width:36px}
+#t-chat .recbar .mu,#t-msg .recbar .mu{color:#667781}
+.wcard{background:#fff;border-radius:0;margin:0 -14px}
+.wsec{font-size:13px;color:#008069;font-weight:600;padding:14px 16px 8px;background:#fff}
+.wrow{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;background:none;border:0;color:#111b21;font:inherit;text-align:left;border-bottom:1px solid #f0f2f5}
+.wt{font-weight:600;font-size:16px}
+.sring{padding:3px;border-radius:50%;border:3px solid #b9c3c6;display:inline-flex}
+.sring.un{border-color:#00a884}
+.sring .av{border:2px solid #fff}
+.plusb{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff;font-weight:600}
+#t-status .wcard:last-of-type{border-bottom:0}
 </style>
 </head>
 <body>
@@ -353,7 +386,7 @@ function setTyping(k,on){
   C("typing").doc(UID).set({conv:k,name:nm(UID),ts:Date.now()}).catch(()=>{});
 }
 function renderTypingLines(){
-  document.querySelectorAll("[data-typeline]").forEach(el=>{const t=typersIn(el.dataset.typeline);el.textContent=t.length?t.join(", ")+(t.length>1?" are":" is")+" typing…":""});
+  document.querySelectorAll("[data-typeline]").forEach(el=>{const t=typersIn(el.dataset.typeline);el.textContent=t.length?t.join(", ")+(t.length>1?" are":" is")+" typing…":(el.dataset.base||"")});
 }
 
 function bubble(m,k,grp){
@@ -370,15 +403,15 @@ function bubble(m,k,grp){
 function renderConv(sec,k,showHeader){
   const grp=isGrp(k),msgs=convMsgs(k).slice(-250);
   const d=drafts[k]||"";
-  const pre=showHeader?`<div class="threadHd">${sec==="t-msg"?`<button class="ib" style="font-size:28px;width:auto" onclick="closeConv()">‹</button>`:""}${isDm(k)?avOfConv(k):(grp?`<span class="av" style="background:var(--gr);width:38px;height:38px">👥</span>`:"")}<div class="grow"><div style="font-weight:700;font-size:17px">${esc(convTitle(k))}</div><div class="typing" data-typeline="${k}" style="padding:0;min-height:16px"></div></div>${isDm(k)?`<button class="round" style="width:38px;height:38px" onclick="startCall('${k.split("_").slice(1).find(u=>u!==UID)}',false)">📞</button><button class="round" style="width:38px;height:38px" onclick="startCall('${k.split("_").slice(1).find(u=>u!==UID)}',true)">🎥</button>`:""}${grp?`<button class="ib" onclick="groupInfo('${k.slice(2)}')">ⓘ</button>`:""}</div>`:"";
+  const pre=showHeader?`<div class="threadHd">${sec==="t-msg"?`<button class="ib" style="font-size:28px;width:auto" onclick="closeConv()">‹</button>`:""}${k==="main"?`<span class="av" style="background:#00a884;width:40px;height:40px;font-size:18px">🏠</span>`:isDm(k)?avOfConv(k):(grp?`<span class="av" style="background:var(--gr);width:38px;height:38px">👥</span>`:"")}<div class="grow"><div style="font-weight:700;font-size:17px">${esc(convTitle(k))}</div><div class="typing" data-typeline="${k}" data-base="${k==="main"?data.profiles.length+" members":""}" style="padding:0;min-height:16px"></div></div>${isDm(k)?`<button class="round" style="width:38px;height:38px" onclick="startCall('${k.split("_").slice(1).find(u=>u!==UID)}',false)">📞</button><button class="round" style="width:38px;height:38px" onclick="startCall('${k.split("_").slice(1).find(u=>u!==UID)}',true)">🎥</button>`:""}${grp?`<button class="ib" onclick="groupInfo('${k.slice(2)}')">ⓘ</button>`:""}</div>`:"";
   const body=`${pre}
-    <div class="chatBox" id="box-${sec}">${msgs.map(m=>bubble(m,k,grp)).join("")||'<div class="empty">No messages yet. Say hi 👋</div>'}</div>
+    <div class="chatBox" id="box-${sec}">${withDates(msgs,k,grp)||'<div class="empty">No messages yet. Say hi 👋</div>'}</div>
     ${!showHeader?`<div class="typing" data-typeline="${k}"></div>`:""}
     <div id="ebar-${sec}"></div>
     <div class="composer" id="comp-${sec}">
       <button class="ib" onclick="pickMedia('${k}')" aria-label="Photo or video">📎</button>
-      <div class="pill" style="display:flex"><input id="in-${sec}" placeholder="Message" value="${esc(d)}" oninput="drafts['${k}']=this.value;setTyping('${k}',this.value.trim().length>0)" onblur="setTyping('${k}',false)" onkeydown="if(event.key==='Enter')sendText('${k}')"></div>
-      <button class="round" id="go-${sec}" onclick="sendText('${k}')" aria-label="Send">➤</button>
+      <div class="pill" style="display:flex"><input id="in-${sec}" placeholder="Message" value="${esc(d)}" oninput="onType('${k}','${sec}',this.value)" onblur="setTyping('${k}',false)" onkeydown="if(event.key==='Enter')sendText('${k}')"></div>
+      <button class="round" id="go-${sec}" onclick="sendOrVoice('${k}')" aria-label="Send or record">${d.trim()?SENDI:MICI}</button>
     </div>`;
   const el=$(sec);
   if(!el)return;
@@ -394,6 +427,10 @@ function renderConv(sec,k,showHeader){
 }
 function avOfConv(k){const u=k.split("_").slice(1).find(x=>x!==UID);return av(u,38)}
 
+const SENDI='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg>';
+const MICI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function onType(k,sec,v){drafts[k]=v;setTyping(k,v.trim().length>0);const g=$("go-"+sec);if(g)g.innerHTML=v.trim()?SENDI:MICI}
+function withDates(msgs,k,grp){let last="",out="";const yest=new Date(Date.now()-DAY).toDateString(),today=new Date().toDateString();msgs.forEach(m=>{const d=new Date(m.ts).toDateString();if(d!==last){last=d;out+=`<div class="dsep">${d===today?"TODAY":d===yest?"YESTERDAY":dstr(m.ts).toUpperCase()}</div>`}out+=bubble(m,k,grp)});return out}
 /* sending */
 async function sendText(k){
   const inp=document.querySelector("#"+(k==="main"?"t-chat":"t-msg")+" input[id^=in-]");
@@ -475,11 +512,11 @@ async function toggleVoice(k){
   }catch(e){alert("Microphone not allowed: "+e.message)}
 }
 function cancelVoice(){recCancel=true;if(rec)rec.stop()}
-function composerInner(k,v){const sec=k==="main"?"t-chat":"t-msg";return `<button class="ib" onclick="pickMedia('${k}')" aria-label="Photo or video">📎</button><div class="pill" style="display:flex"><input id="in-${sec}" placeholder="Message" value="${esc(v)}" oninput="drafts['${k}']=this.value;setTyping('${k}',this.value.trim().length>0)" onblur="setTyping('${k}',false)" onkeydown="if(event.key==='Enter')sendText('${k}')"></div><button class="round" id="go-${sec}" onclick="${"sendOrVoice('"+k+"')"}" aria-label="Send">➤</button>`}
+function composerInner(k,v){const sec=k==="main"?"t-chat":"t-msg";return `<button class="ib" onclick="pickMedia('${k}')" aria-label="Photo or video">📎</button><div class="pill" style="display:flex"><input id="in-${sec}" placeholder="Message" value="${esc(v)}" oninput="drafts['${k}']=this.value;setTyping('${k}',this.value.trim().length>0)" onblur="setTyping('${k}',false)" onkeydown="if(event.key==='Enter')sendText('${k}')"></div><button class="round" id="go-${sec}" onclick="${"sendOrVoice('"+k+"')"}" aria-label="Send">${v.trim()?SENDI:MICI}</button>`}
 function sendOrVoice(k){const inp=document.querySelector("#"+(k==="main"?"t-chat":"t-msg")+" input[id^=in-]");const t=(inp&&inp.value||"").trim();if(t)sendText(k);else toggleVoice(k)}
 
 /* flat chat tab */
-function renderChat(){renderConv("t-chat","main",false)}
+function renderChat(){renderConv("t-chat","main",true)}
 
 /* messages tab: list + thread */
 function closeConv(){openConv=null;render()}
@@ -741,17 +778,20 @@ const liveStatus=()=>data.status.filter(x=>Date.now()-x.ts<DAY).sort((a,b)=>a.ts
 const viewedBy=(sid)=>data.sviews.filter(v=>v.sid===sid);
 function renderStatus(){
   const live=liveStatus(),users=[...new Set(live.map(x=>x.uid))];
-  const groups=users.map(u=>{const items=live.filter(x=>x.uid===u),unseen=items.some(x=>x.uid!==UID&&!viewedBy(x.id).some(v=>v.uid===UID));return {u,items,unseen,last:items[items.length-1].ts}}).sort((a,b)=>(b.unseen-a.unseen)||(b.last-a.last));
-  $("t-status").innerHTML=`<div class="eyebrow">Stories · 24 hours</div><h1 class="big">Status</h1>
-    <div class="card"><input id="sTxt" placeholder="What's up?">
-      <div style="display:flex;gap:8px;margin-top:6px"><button class="btn ghost" onclick="postStatus('photo')">📷 Photo</button><button class="btn ghost" onclick="postStatus('video')">🎥 Video</button><button class="btn" onclick="postStatus('text')">Post text</button></div></div>
-    <div class="card">${groups.map(g=>`<button class="row" style="width:100%;background:none;border:0;color:var(--tx);font:inherit;text-align:left" onclick="openStories('${g.u}')">
-      <span style="padding:3px;border-radius:50%;background:${g.unseen?"var(--gr)":"var(--bd)"}">${av(g.u,46)}</span>
-      <div class="grow"><div style="font-weight:600">${esc(nm(g.u))}${g.u===UID?" (you)":""}</div><div class="mu">${g.items.length} update${g.items.length>1?"s":""} · ${tstr(g.last)}</div></div></button>`).join("")||'<div class="empty">No status yet. Post the first one.</div>'}</div>`;
+  const groups=users.map(u=>{const items=live.filter(x=>x.uid===u),unseen=u!==UID&&items.some(x=>!viewedBy(x.id).some(v=>v.uid===UID));return {u,items,unseen,last:items[items.length-1].ts}});
+  const mine=groups.find(g=>g.u===UID),others=groups.filter(g=>g.u!==UID).sort((a,b)=>(b.unseen-a.unseen)||(b.last-a.last));
+  $("t-status").innerHTML=`<div class="wcard">
+    <button class="wrow" onclick="${mine?"openStories('"+UID+"')":"postChoice()"}">
+      <span style="position:relative;display:inline-flex">${av(UID,52)}<span class="plusb" onclick="event.stopPropagation();postChoice()">+</span></span>
+      <div class="grow"><div class="wt">My status</div><div class="mu">${mine?mine.items.length+" update"+(mine.items.length>1?"s":"")+" · tap to view":"Tap to add status update"}</div></div></button></div>
+    <div class="wsec">Recent updates</div>
+    <div class="wcard">${others.map(g=>`<button class="wrow" onclick="openStories('${g.u}')"><span class="sring ${g.unseen?"un":"seen"}">${av(g.u,48)}</span>
+      <div class="grow"><div class="wt">${esc(nm(g.u))}</div><div class="mu">${tstr(g.last)}</div></div></button>`).join("")||'<div class="empty">No updates from flatmates yet.</div>'}</div>`;
 }
+function postChoice(){sheet(`<div class="eyebrow" style="margin-top:0">Add status</div><button class="btn ghost" onclick="closeSheet();postStatus('text')">✏️ Text</button><button class="btn ghost" onclick="closeSheet();postStatus('photo')">📷 Photo</button><button class="btn ghost" onclick="closeSheet();postStatus('video')">🎥 Video</button>`)}
 async function postStatus(kind){
-  const text=($("sTxt").value||"").trim();
-  if(kind==="text"){if(!text)return alert("Type something first.");try{await C("status").add({uid:UID,text,ts:Date.now()});$("sTxt").value=""}catch(e){fail(e)}return}
+  const text=kind==="text"?((prompt("Write your status")||"").trim()):"";
+  if(kind==="text"){if(!text)return alert("Type something first.");try{await C("status").add({uid:UID,text,ts:Date.now()});void 0}catch(e){fail(e)}return}
   const inp=document.createElement("input");inp.type="file";inp.accept=kind==="video"?"video/*":"image/*";
   inp.onchange=async()=>{const f=inp.files[0];if(!f)return;
     try{
@@ -760,7 +800,7 @@ async function postStatus(kind){
       const url=kind==="video"?await rd(f):await shrink(f,1000,0.72);
       const media=await storeBlob(url,kind==="video"?f.type:"image/jpeg");
       await C("status").add({uid:UID,text,media,mtype:kind==="video"?"video":"image",ts:Date.now()});
-      $("sTxt").value="";toast("Posted ✓");
+      void 0;toast("Posted ✓");
     }catch(e){fail(e)}};
   inp.click();
 }
