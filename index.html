@@ -179,9 +179,9 @@ function fbLoad(name,i){
   document.write('<script src="'+FBH[i]+name+'.js" onerror="fbLoad(\''+name+'\','+(i+1)+')"><\/script>');
 }
 </script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" onerror="fbLoad('firebase-app-compat',1)"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" onerror="fbLoad('firebase-auth-compat',1)"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" onerror="fbLoad('firebase-firestore-compat',1)"></script>
+<script src="firebase-app-compat.js" onerror="fbLoad('firebase-app-compat',0)"></script>
+<script src="firebase-auth-compat.js" onerror="fbLoad('firebase-auth-compat',0)"></script>
+<script src="firebase-firestore-compat.js" onerror="fbLoad('firebase-firestore-compat',0)"></script>
 <script>
 /* ===== config & helpers ===== */
 const firebaseConfig={apiKey:"AIzaSyCefqelpJGDSOP0vwucjGCCP3Qd9dHImW4",authDomain:"diramats.firebaseapp.com",projectId:"diramats",storageBucket:"diramats.firebasestorage.app",messagingSenderId:"227710727018",appId:"1:227710727018:web:f9ef2c6379f3fab2ae2b13"};
